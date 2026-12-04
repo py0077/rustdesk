@@ -1,0 +1,19 @@
+name: Custom Client Build (py007)
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload-tag:
+        description: 'Release tag to build/upload'
+        required: false
+        default: 'v1.5.3-1'
+        type: string
+
+jobs:
+  run-custom-build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ github.event.inputs.upload-tag || github.ref_name }}
+      publish-update-metadata: false
